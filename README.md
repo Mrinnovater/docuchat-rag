@@ -28,7 +28,7 @@ Upload any PDF and chat strictly with its contents — backed by semantic embedd
 
 ## Run Locally
 ```bash
-git clone [https://github.com/Mrinnovater/docuchat-rag.git](https://github.com/Mrinnovater/docuchat-rag.git)
+git clone https://github.com/Mrinnovater/docuchat-rag.git
 cd docuchat-rag
 python -m venv venv
 .\venv\Scripts\Activate.ps1
