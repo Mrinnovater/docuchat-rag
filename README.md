@@ -1,25 +1,35 @@
-# DocuChat AI — Grounded RAG Document Assistant
+# 📄 DocuChat AI — Grounded PDF RAG Assistant
 
-Upload any PDF and chat strictly with its contents using Retrieval-Augmented Generation (RAG), ephemeral in-memory FAISS vector search, and page-level source citations.
+[![Live App](https://img.shields.io/badge/Live%20Demo-Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://docuchat-rag-miniproject-byshiva.streamlit.app)
+[![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![LangChain](https://img.shields.io/badge/LangChain-RAG-1C3C3C?style=for-the-badge)](https://www.langchain.com/)
+[![Gemini](https://img.shields.io/badge/Google-Gemini%20API-4285F4?style=for-the-badge&logo=google&logoColor=white)](https://ai.google.dev/)
 
-## Key Features
-- **Grounded Q&A with Citations:** Answers strictly from uploaded PDF context with expandable page-number source chunks and anti-hallucination guardrails.
-- **Multilingual-to-English Grounding:** Accurately interprets mixed-language/Tenglish notes and responds in clear English.
-- **Ephemeral Session Storage:** Per-session in-memory FAISS indexing — uploaded PDFs are never persisted to disk or shared across users.
-- **Production Guardrails:** Instant file-size (10 MB) and page-count (120 pages) validation, rate-limited batch embedding with auto-cooldown recovery, session query caps, and optional BYOK (Bring Your Own Key) support.
-- **Instant Demo Mode:** Built-in sample CS & RAG notes for one-click testing without uploading a file.
+Upload any PDF and chat strictly with its contents — backed by semantic embeddings, ephemeral in-memory FAISS search, and page-level source citations.
+
+🔗 **Live Demo:** [docuchat-rag-miniproject-byshiva.streamlit.app](https://docuchat-rag-miniproject-byshiva.streamlit.app)
+
+---
+
+## Highlights
+- **Strict Grounding & Citations:** Answers exclusively from retrieved PDF chunks with expandable page-number sources and anti-hallucination refusals.
+- **Privacy-First Ephemeral Indexing:** Per-session in-memory FAISS vector store — uploaded PDFs are never persisted to disk or shared across users.
+- **Multilingual-to-English Support:** Understands mixed-language notes and responds in clear English.
+- **Production Guardrails:** Instant size/page validation (10 MB / 120 pages), batched embedding with automatic free-tier cooldown recovery, session query limits, and optional BYOK (Bring Your Own Key) mode.
+- **1-Click Instant Demo:** Includes built-in CS & RAG sample notes for immediate testing.
 
 ## Tech Stack
-- **Frontend:** Streamlit with custom dark glassmorphism CSS & dynamic state-aware controls
-- **Orchestration:** LangChain (`PyPDFLoader`, `RecursiveCharacterTextSplitter`)
-- **Vector Store:** FAISS (in-memory, session-scoped)
-- **Models:** Google Gemini (`models/gemini-embedding-001` & `gemini-3.5-flash-lite`)
+| Layer | Tools |
+| :--- | :--- |
+| **UI** | Streamlit, Custom Glassmorphism CSS, Pillow |
+| **RAG Pipeline** | LangChain, PyPDFLoader, RecursiveCharacterTextSplitter |
+| **Vector Store** | FAISS (In-Memory, Session-Scoped) |
+| **AI Models** | `models/gemini-embedding-001` & `gemini-3.5-flash-lite` |
 
 ## Run Locally
 ```bash
-git clone [https://github.com/Mrinnovater/docuchat-rag.git]
+git clone [https://github.com/Mrinnovater/docuchat-rag.git](https://github.com/Mrinnovater/docuchat-rag.git)
 cd docuchat-rag
 python -m venv venv
-# Windows PowerShell:
 .\venv\Scripts\Activate.ps1
 pip install -r requirements.txt
